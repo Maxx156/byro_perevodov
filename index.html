@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LinguaPro | Бюро переводов - профессиональные переводы любой сложности</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background-color: #ffffff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(0px);
+            border-bottom: 1px solid #eef2ff;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .btn-outline {
+            border: 1px solid #cbd5e1;
+            background: transparent;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            background: #f8fafc;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            box-shadow: 0 2px 8px rgba(59,130,246,0.2);
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content h1 span {
+            color: #3b82f6;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-badge {
+            background: #e0e7ff;
+            color: #1e40af;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 12rem;
+            color: #3b82f6;
+            opacity: 0.7;
+        }
+
+        /* services section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #475569;
+            max-width: 680px;
+            margin: 0 auto 48px auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+            transition: 0.25s ease;
+            border: 1px solid #eef2ff;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #b9d0ff;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            color: #3b82f6;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: #4b5563;
+        }
+
+        /* advantages */
+        .advantages {
+            background-color: #f8fafc;
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .adv-item i {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 16px;
+        }
+
+        .adv-item h4 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        /* price calculator */
+        .calculator {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+            padding: 36px 32px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 24px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        .price-result {
+            background: #eff6ff;
+            padding: 18px 24px;
+            border-radius: 28px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .price-result span {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e40af;
+        }
+
+        /* contact form */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            padding: 40px;
+            border: 1px solid #eef2ff;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info i {
+            width: 40px;
+            color: #3b82f6;
+            font-size: 1.4rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-form {
+            flex: 1.5;
+        }
+
+        .contact-form input, .contact-form textarea {
+            margin-bottom: 18px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 24px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        footer {
+            background: #0f172a;
+            color: #cbd5e6;
+            padding: 48px 0 24px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-logo span {
+            color: #3b82f6;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #1e293b;
+            padding-top: 24px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+            }
+            .contact-wrapper {
+                padding: 24px;
+            }
+            .section {
+                padding: 50px 0;
+            }
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">Lingua<span>Pro</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#calc">Калькулятор</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <button class="btn-outline" id="callBtn"><i class="fas fa-phone-alt"></i> Заказать звонок</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge"><i class="fas fa-globe"></i> 15+ лет на рынке</div>
+                    <h1>Профессиональные переводы <span>с любого языка</span></h1>
+                    <p>Письменные, устные, нотариальные переводы и апостиль. Гарантия точности и конфиденциальности.</p>
+                    <button class="btn-primary" id="orderHeroBtn">Оставить заявку →</button>
+                    <div class="hero-stats">
+                        <div class="stat-item"><h3>2500+</h3><p>Выполненных проектов</p></div>
+                        <div class="stat-item"><h3>45+</h3><p>Языков мира</p></div>
+                        <div class="stat-item"><h3>98%</h3><p>Довольных клиентов</p></div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-language"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <p class="section-sub">Переводы любой сложности в кратчайшие сроки с соблюдением всех норм и стандартов</p>
+            <div class="services-grid">
+                <div class="service-card"><div class="service-icon"><i class="fas fa-file-alt"></i></div><h3>Письменный перевод</h3><p>Документы, контракты, техническая документация, медицинские тексты.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-gavel"></i></div><h3>Нотариальное заверение</h3><p>Свидетельство переводчика, нотариальное удостоверение, апостиль.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-microphone-alt"></i></div><h3>Устный перевод</h3><p>Последовательный, синхронный, сопровождение на переговорах и выставках.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-laptop-code"></i></div><h3>Локализация</h3><p>Адаптация сайтов, мобильных приложений, ПО под целевую аудиторию.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-stamp"></i></div><h3>Апостиль и легализация</h3><p>Оформление документов для международного использования.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>Бизнес перевод</h3><p>Финансовая отчётность, презентации, маркетинговые материалы.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="advantages section">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <p class="section-sub">Качество, скорость и индивидуальный подход к каждому клиенту</p>
+            <div class="adv-grid">
+                <div class="adv-item"><i class="fas fa-user-check"></i><h4>Опытные лингвисты</h4><p>Только дипломированные переводчики с профильным образованием</p></div>
+                <div class="adv-item"><i class="fas fa-shield-alt"></i><h4>Конфиденциальность</h4><p>Полная сохранность ваших документов и данных</p></div>
+                <div class="adv-item"><i class="fas fa-clock"></i><h4>Срочные заказы</h4><p>Перевод от 500 слов за 3 часа — без потери качества</p></div>
+                <div class="adv-item"><i class="fas fa-handshake"></i><h4>Гарантия качества</h4><p>Редактура и вычитка перед сдачей заказа</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Калькулятор стоимости -->
+    <section id="calc" class="section">
+        <div class="container">
+            <h2 class="section-title">Расчет стоимости перевода</h2>
+            <p class="section-sub">Укажите параметры — получите примерную цену за 1 страницу (1800 знаков) или за слово</p>
+            <div class="calculator">
+                <div class="form-group">
+                    <label><i class="fas fa-exchange-alt"></i> Направление перевода</label>
+                    <select id="langPair">
+                        <option value="standard">Английский ↔ Русский</option>
+                        <option value="euro">Немецкий / Французский ↔ Русский</option>
+                        <option value="asia">Китайский / Японский ↔ Русский</option>
+                        <option value="rare">Редкие языки</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tasks"></i> Сложность / тип</label>
+                    <select id="complexity">
+                        <option value="basic">Стандартный (общая тематика)</option>
+                        <option value="tech">Технический / IT</option>
+                        <option value="legal">Юридический / Медицинский</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-file-word"></i> Объем (количество слов)</label>
+                    <input type="number" id="wordsCount" value="500" step="100" min="50">
+                </div>
+                <div class="price-result" id="priceDisplay">
+                    Ориентировочная стоимость: <span>0 ₽</span>
+                </div>
+                <small style="display: block; margin-top: 12px; text-align: center;">*Цена за полный перевод с учетом выбранных параметров. Точный расчет после оценки документа.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты + форма -->
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <p class="section-sub">Ответим на любые вопросы, подготовим коммерческое предложение и проконсультируем</p>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> <span>Москва, ул. Тверская, 18, офис 405</span></div>
+                    <div class="contact-detail"><i class="fas fa-phone-alt"></i> <span>+7 (495) 123-45-67</span></div>
+                    <div class="contact-detail"><i class="fas fa-envelope"></i> <span>info@linguapro.ru</span></div>
+                    <div class="contact-detail"><i class="fas fa-clock"></i> <span>Пн–Пт: 9:00 – 20:00, Сб: 10:00 – 16:00</span></div>
+                    <div style="margin-top: 30px;"><i class="fab fa-whatsapp" style="color:#25D366;"></i> <i class="fab fa-telegram" style="color:#26A5E4; margin-left: 12px;"></i> <span style="margin-left: 8px;">+7 (999) 888-77-66 (оперативно)</span></div>
+                </div>
+                <div class="contact-form">
+                    <form id="callbackForm">
+                        <input type="text" placeholder="Ваше имя" id="userName" required>
+                        <input type="email" placeholder="E-mail" id="userEmail" required>
+                        <input type="tel" placeholder="Телефон" id="userPhone">
+                        <textarea rows="3" placeholder="Комментарий или описание перевода" id="userMsg"></textarea>
+                        <button type="submit" class="btn-primary" style="width:100%">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div><div class="footer-logo">Lingua<span>Pro</span></div><p style="margin-top: 12px;">Профессиональное бюро переводов №1 в России</p></div>
+            <div><h4>Услуги</h4><p>Письменные переводы<br>Устные переводы<br>Нотариальное заверение<br>Апостиль</p></div>
+            <div><h4>Языки</h4><p>Английский, немецкий, французский, испанский, итальянский, китайский, арабский и 40+ других</p></div>
+        </div>
+        <div class="copyright">© 2025 LinguaPro Бюро переводов. Все права защищены. ОГРН 1234567890</div>
+    </div>
+</footer>
+
+<script>
+    // КАЛЬКУЛЯТОР (динамический)
+    const langSelect = document.getElementById('langPair');
+    const complexSelect = document.getElementById('complexity');
+    const wordsInput = document.getElementById('wordsCount');
+    const priceSpan = document.querySelector('#priceDisplay span');
+
+    function calcPrice() {
+        let basePerWord = 0;
+        // базовые ставки за слово
+        const lang = langSelect.value;
+        if (lang === 'standard') basePerWord = 6;
+        else if (lang === 'euro') basePerWord = 8;
+        else if (lang === 'asia') basePerWord = 12;
+        else if (lang === 'rare') basePerWord = 18;
+
+        const complexity = complexSelect.value;
+        let mult = 1;
+        if (complexity === 'tech') mult = 1.4;
+        else if (complexity === 'legal') mult = 1.7;
+        else mult = 1;
+
+        let words = parseInt(wordsInput.value, 10);
+        if (isNaN(words) || words < 50) words = 50;
+        wordsInput.value = words;
+
+        let total = Math.round(basePerWord * mult * words);
+        // Минимальная стоимость 350 рублей
+        if (total < 350) total = 350;
+        priceSpan.innerText = total.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    langSelect.addEventListener('change', calcPrice);
+    complexSelect.addEventListener('change', calcPrice);
+    wordsInput.addEventListener('input', calcPrice);
+    calcPrice();
+
+    // Обработка форм (имитация отправки)
+    const orderHeroBtn = document.getElementById('orderHeroBtn');
+    const callBtn = document.getElementById('callBtn');
+    const callbackForm = document.getElementById('callbackForm');
+
+    function showMessage(text) {
+        alert(text);
+    }
+
+    orderHeroBtn.addEventListener('click', () => {
+        document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+        // можно дополнительно подсветить форму
+        showMessage('📝 Заполните форму ниже, и наш менеджер свяжется с вами в ближайшее время!');
+    });
+
+    callBtn.addEventListener('click', () => {
+        showMessage('📞 Оставьте заявку через форму, и мы перезвоним через 5 минут!');
+        document.getElementById('contacts').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    callbackForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('userName').value.trim();
+        const email = document.getElementById('userEmail').value.trim();
+        if (!name || !email) {
+            showMessage('❌ Пожалуйста, укажите имя и e-mail для обратной связи');
+            return;
+        }
+        showMessage(`✅ Спасибо, ${name}! Ваша заявка принята. Наш специалист свяжется с вами в течение часа.`);
+        callbackForm.reset();
+    });
+
+    // плавный скролл для навигации
+    document.querySelectorAll('.nav-links a, .btn-outline, .btn-primary').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (hash && hash.startsWith('#') && hash !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(hash);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+    // дополнительно для кнопки "Оставить заявку" уже есть smooth
+    // для логотипа или статы - но не требуется
+    const heroCalcBtn = document.querySelector('#calc'); // необязательно
+</script>
+</body>
+</html>
